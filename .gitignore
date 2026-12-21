@@ -1,2 +1,6 @@
 node_modules
-lib
+dist
+.vitest-attachments
+tests/__screenshots__
+*.tgz
+.DS_Store
