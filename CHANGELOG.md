@@ -1,6 +1,6 @@
 # Changelog
 
-## 3.0.0 (unreleased)
+## 3.0.0 (2026-12-21)
 
 A full rewrite on AWS's `amazon-cognito-identity-js` 10. The 2.x API keeps working, and people stay signed in after the update.
 

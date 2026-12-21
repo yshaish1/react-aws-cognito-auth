@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Signing in with a password, then an MFA code, next to the hook calls that do it">
+  <style>
+    .mono { font: 21px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif }
+    .k { fill: #ff9d5c } .f { fill: #f7d774 } .s { fill: #8fd6b4 } .c { fill: #7d8aa5 } .t { fill: #e8ecf5 }
+    .label { font-size: 14px; fill: #6b7488 } .value { font-size: 18px; fill: #1b2233 }
+    .scene, .bar { animation: 12s infinite both }
+    .s2, .s3, .b2, .b3 { opacity: 0 }
+    .s1 { animation-name: one } .s2 { animation-name: two } .s3 { animation-name: three }
+    .b1 { animation-name: one } .b2 { animation-name: two } .b3 { animation-name: three }
+    .dot { opacity: 0; animation: 12s infinite both }
+    .press { transform-box: fill-box; transform-origin: center; animation: 12s infinite both }
+    .p1 { animation-name: press1 } .p2 { animation-name: press2 }
+    @keyframes one { 0%, 31% { opacity: 1 } 34%, 97% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes two { 0%, 31% { opacity: 0 } 34%, 63% { opacity: 1 } 66%, 100% { opacity: 0 } }
+    @keyframes three { 0%, 63% { opacity: 0 } 66%, 97% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes press1 { 0%, 26% { transform: none } 28% { transform: scale(.96) } 30%, 100% { transform: none } }
+    @keyframes press2 { 0%, 58% { transform: none } 60% { transform: scale(.96) } 62%, 100% { transform: none } }
+    .d1 { animation-name: d1 } .d2 { animation-name: d2 } .d3 { animation-name: d3 } .d4 { animation-name: d4 } .d5 { animation-name: d5 } .d6 { animation-name: d6 }
+    @keyframes d1 { 0%, 37% { opacity: 0 } 37.5%, 100% { opacity: 1 } }
+    @keyframes d2 { 0%, 40% { opacity: 0 } 40.5%, 100% { opacity: 1 } }
+    @keyframes d3 { 0%, 43% { opacity: 0 } 43.5%, 100% { opacity: 1 } }
+    @keyframes d4 { 0%, 47% { opacity: 0 } 47.5%, 100% { opacity: 1 } }
+    @keyframes d5 { 0%, 50% { opacity: 0 } 50.5%, 100% { opacity: 1 } }
+    @keyframes d6 { 0%, 53% { opacity: 0 } 53.5%, 100% { opacity: 1 } }
+    @media (prefers-reduced-motion: reduce) { .scene, .bar, .dot, .press { animation: none } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#141b2d"/><stop offset="1" stop-color="#1f2a44"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#ff8a3d" stop-opacity=".38"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="560" rx="24" fill="url(#bg)"/>
+  <circle cx="930" cy="280" r="340" fill="url(#glow)"/>
+
+  <g transform="translate(0 28)">
+  <g class="bar b1"><rect x="40" y="148" width="640" height="40" rx="8" fill="#ff8a3d" opacity=".17"/><rect x="40" y="148" width="4" height="40" rx="2" fill="#ff8a3d"/></g>
+  <g class="bar b2"><rect x="40" y="268" width="640" height="40" rx="8" fill="#ff8a3d" opacity=".17"/><rect x="40" y="268" width="4" height="40" rx="2" fill="#ff8a3d"/></g>
+  <g class="bar b3"><rect x="40" y="388" width="640" height="80" rx="8" fill="#ff8a3d" opacity=".17"/><rect x="40" y="388" width="4" height="80" rx="2" fill="#ff8a3d"/></g>
+
+  <g class="mono t" xml:space="preserve">
+    <text x="64" y="55"><tspan class="k">const</tspan> auth = <tspan class="f">useAuth</tspan>();</text>
+    <text x="64" y="135" class="c">// 1. Your own form</text>
+    <text x="64" y="175"><tspan class="k">await</tspan> auth.<tspan class="f">login</tspan>(username, password);</text>
+    <text x="64" y="255" class="c">// 2. MFA, only if Cognito asks for it</text>
+    <text x="64" y="295"><tspan class="k">await</tspan> auth.<tspan class="f">confirmLogin</tspan>(<tspan class="s">"481920"</tspan>);</text>
+    <text x="64" y="375" class="c">// 3. Signed in, with a token that is always valid</text>
+    <text x="64" y="415">auth.user.loggedIn; <tspan class="c">// true</tspan></text>
+    <text x="64" y="455"><tspan class="k">await</tspan> auth.<tspan class="f">getToken</tspan>();</text>
+  </g>
+  </g>
+
+  <rect x="760" y="70" width="360" height="420" rx="26" fill="#000" opacity=".25" transform="translate(0 12)"/>
+  <rect x="760" y="70" width="360" height="420" rx="26" fill="#fff"/>
+
+  <g class="scene s1 sans">
+    <text x="796" y="136" font-size="28" font-weight="700" fill="#1b2233">Welcome back</text>
+    <text x="796" y="186" class="label">Username</text>
+    <rect x="796" y="198" width="288" height="50" rx="12" fill="#f3f5f9" stroke="#d9dee8"/><text x="814" y="230" class="value">dana</text>
+    <text x="796" y="282" class="label">Password</text>
+    <rect x="796" y="294" width="288" height="50" rx="12" fill="#f3f5f9" stroke="#ff8a3d" stroke-width="2"/>
+    <g fill="#1b2233"><circle cx="820" cy="319" r="4"/><circle cx="836" cy="319" r="4"/><circle cx="852" cy="319" r="4"/><circle cx="868" cy="319" r="4"/><circle cx="884" cy="319" r="4"/><circle cx="900" cy="319" r="4"/><circle cx="916" cy="319" r="4"/><circle cx="932" cy="319" r="4"/></g>
+    <g class="press p1"><rect x="796" y="386" width="288" height="54" rx="14" fill="#1b2233"/><text x="940" y="420" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Sign in</text></g>
+  </g>
+
+  <g class="scene s2 sans">
+    <text x="796" y="136" font-size="28" font-weight="700" fill="#1b2233">Enter your code</text>
+    <text x="796" y="172" font-size="16" fill="#6b7488">From your authenticator app</text>
+    <g fill="#f3f5f9" stroke="#d9dee8"><rect x="796" y="236" width="40" height="56" rx="10"/><rect x="845.6" y="236" width="40" height="56" rx="10"/><rect x="895.2" y="236" width="40" height="56" rx="10"/><rect x="944.8" y="236" width="40" height="56" rx="10"/><rect x="994.4" y="236" width="40" height="56" rx="10"/><rect x="1044" y="236" width="40" height="56" rx="10"/></g>
+    <g font-size="26" font-weight="600" fill="#1b2233" text-anchor="middle"><text class="dot d1" x="816" y="273">4</text><text class="dot d2" x="865.6" y="273">8</text><text class="dot d3" x="915.2" y="273">1</text><text class="dot d4" x="964.8" y="273">9</text><text class="dot d5" x="1014.4" y="273">2</text><text class="dot d6" x="1064" y="273">0</text></g>
+    <g class="press p2"><rect x="796" y="386" width="288" height="54" rx="14" fill="#1b2233"/><text x="940" y="420" font-size="18" font-weight="600" fill="#fff" text-anchor="middle">Verify</text></g>
+  </g>
+
+  <g class="scene s3 sans" text-anchor="middle">
+    <circle cx="940" cy="212" r="52" fill="#e3f6ec"/><path d="m916 213 17 17 32-35" fill="none" stroke="#1f9d61" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="940" y="320" font-size="28" font-weight="700" fill="#1b2233">Hi, Dana</text>
+    <text x="940" y="354" font-size="16" fill="#6b7488">dana@example.com</text>
+    <rect x="846" y="392" width="188" height="42" rx="21" fill="#fff1e8"/><text x="940" y="419" font-size="15" font-weight="600" fill="#b5521a">Signed in</text>
+  </g>
+</svg>
