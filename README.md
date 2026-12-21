@@ -13,7 +13,7 @@ One config call, one provider, one hook. No Amplify.
 
 <img src="https://raw.githubusercontent.com/yshaish1/react-aws-cognito-auth/main/media/demo.svg" width="820" alt="A login form, an MFA code and a signed-in user, next to the three hook calls that do it: login, confirmLogin and getToken" />
 
-[Quick start](#quick-start) · [Recipes](#recipes) · [API](#api) · [Which library?](#which-library) · [Updating from 2.x](#updating-from-2x)
+[Quick start](#quick-start) · [Recipes](#recipes) · [API](#api) · [Updating from 2.x](#updating-from-2x)
 
 </div>
 
@@ -224,18 +224,6 @@ await getAuthClient().updatePassword({ oldPassword, newPassword });
 ### Outside React
 
 `login`, `logout`, `getToken` and `getAuthClient` can be imported and used anywhere in the browser. The hook updates by itself. Unlike the hook's actions, these reject when they fail.
-
-## Which library?
-
-| | This one | [aws-amplify](https://github.com/aws-amplify/amplify-js) | [react-oidc-context](https://github.com/authts/react-oidc-context) |
-| --- | --- | --- | --- |
-| Your own login form | ✅ | ✅ | ❌ |
-| Cognito's hosted login page, Google and Apple login | ❌ | ✅ | ✅ |
-| Ready-made React hook | ✅ | In a separate UI package | ✅ |
-| Other AWS services | ❌ | ✅ | ❌ |
-| Size of the auth part, gzipped | 29 kB | 44 kB | 19 kB |
-
-Sizes measured with esbuild in December 2026, without React.
 
 ## Updating from 2.x
 
